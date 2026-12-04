@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "motion/react";
 import { toast } from "react-toastify";
 
 export default function CourseList({ courses = [] }) {
@@ -56,8 +57,15 @@ export default function CourseList({ courses = [] }) {
         <p>No courses available.</p>
       ) : filteredCourses.length > 0 ? (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredCourses.map((course) => (
-            <article key={course.id} className="overflow-hidden rounded-lg border">
+          {filteredCourses.map((course, index) => (
+            <motion.article
+              key={course.id}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.3, delay: Math.min(index * 0.05, 0.3) }}
+              className="overflow-hidden rounded-lg border"
+            >
               <Image
                 src={course.image}
                 alt={course.title}
@@ -81,7 +89,7 @@ export default function CourseList({ courses = [] }) {
                   </Link>
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       ) : (

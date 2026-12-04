@@ -1,15 +1,36 @@
+
 'use client'
+import { authClient } from '@/lib/auth-client';
 import Link from 'next/link';
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { FaGoogle } from "react-icons/fa";
+import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa";
 
 const RegisterPage = () => {
     const { register,
         handleSubmit, formState:{errors}} = useForm()
+          const [isShowpassword,setisShowpassword] = useState(false)
 
-    const handelRegisterFun = (data) => {
-       console.log(data)
+
+    const handelRegisterFun = async (data) => {
+       console.log(data) 
+       const {email,name,photo,password} = data ;
+
+
+    const {data: res ,error}  = await authClient.signUp.email({
+        name: name, 
+    email: email, 
+    password: password, 
+    image: photo, 
+    callbackURL: "/", 
+    });
+    console.log(res,error)
+       if(error){
+        alert(error.message)
+       }  
+       if(res){
+        alert("Signup Succussfull")
+       } 
     }
     return (
         <div className='container mx-auto min-h-[80vh] flex bg-gray-200 justify-center items-center px-4'>
@@ -64,16 +85,20 @@ const RegisterPage = () => {
                    {errors.photo && <p className='text-red-500'>{errors.photo.message}</p>}
                     </fieldset>
 
-                    <fieldset className="fieldset">
+                    <fieldset className="fieldset relative">
                         <legend className="fieldset-legend">
                             Password
                         </legend>
                         <input
-                            type="password"
+                              type= { isShowpassword ? "text" :"password"}
                               {...register("password",{required:"Password field is required"})}
                             className="input w-full"
                             placeholder="Type your password"
-                        />
+                        />  
+                         <span className='absolute right-4 top-4 cursor-pointer' onClick={() => setisShowpassword(!isShowpassword)}>
+                                                 {  isShowpassword?  <FaEye></FaEye> :<FaEyeSlash></FaEyeSlash>}
+                                                </span>
+                        
                                {errors.password && <p className='text-red-500'>{errors.password.message}</p>}
                     </fieldset>
 

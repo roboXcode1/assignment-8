@@ -2,6 +2,7 @@
 import Image from "next/image"; 
 import courseData from "../../dataCourse/course.json";
 import PopulerCoursesPage from "@/components/shares/PopulerCoursesPage";
+import MotionReveal from "@/components/shares/MotionReveal";
 
 function getPopularCourses() {
   return [...courseData.data]
@@ -46,7 +47,7 @@ export default function Home() {
      <div className="flex flex-col md:flex-row justify-between items-center gap-8 px-8 py-8 bg-indigo-400 min-h-[340px]">
 
       {/* banner content */}
-      <div className="flex flex-col gap-5">
+      <MotionReveal className="flex flex-col gap-5">
 
         <div>
           <p className="inline-block rounded-2xl bg-amber-100 px-5 py-2 mb-3">
@@ -76,10 +77,10 @@ export default function Home() {
           </button>
         </div>
 
-      </div>
+      </MotionReveal>
 
       {/* banner image */}
-      <div className="flex justify-center items-center">
+      <MotionReveal delay={0.15} className="flex justify-center items-center">
         <Image
           src={courseData.data[0].image}
           width={600}
@@ -87,7 +88,7 @@ export default function Home() {
           alt={courseData.data[0].title}
           className="h-auto w-full max-w-xl rounded-xl object-cover"
         />
-      </div>
+      </MotionReveal>
 
     </div> 
 

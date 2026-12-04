@@ -1,15 +1,32 @@
 'use client'
+import { authClient } from '@/lib/auth-client';
 import Link from 'next/link';
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { FaGoogle } from "react-icons/fa";
+import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa";
 
 const LoginPage = () => {
     const { register,
-        handleSubmit, formState:{errors}} = useForm()
+        handleSubmit, formState:{errors}} = useForm() 
 
-    const handelLoginFun = (data) => {
-       console.log(data)
+
+        const [isShowpassword,setisShowpassword] = useState(false)
+
+    const handelLoginFun = async (data) => {
+       console.log(data) 
+        
+       const { data:res, error } = await authClient.signIn.email({
+    email:data.email, 
+    password: data.password,
+    rememberMe: true, 
+    callbackURL: "/", 
+});
+
+    } 
+    const handelGoogleSignin = async ()=>{
+      const data = await authClient.signIn.social({
+    provider: "google",
+  });
     }
     return (
         <div className='container mx-auto min-h-[80vh] flex bg-gray-200 justify-center items-center px-4'>
@@ -35,16 +52,19 @@ const LoginPage = () => {
                    {errors.email && <p className='text-red-500'>{errors.email.message}</p>}
                     </fieldset>
 
-                    <fieldset className="fieldset">
+                    <fieldset className="fieldset relative">
                         <legend className="fieldset-legend">
                             Password
                         </legend>
                         <input
-                            type="password"
+                            type= { isShowpassword ? "text" :"password"}
                               {...register("password",{required:"Password field is required"})}
                             className="input w-full"
                             placeholder="Type your password"
-                        />
+                        /> 
+                        <span className='absolute right-4 top-4 cursor-pointer' onClick={() => setisShowpassword(!isShowpassword)}>
+                         {  isShowpassword?  <FaEye></FaEye> :<FaEyeSlash></FaEyeSlash>}
+                        </span>
                                {errors.password && <p className='text-red-500'>{errors.password.message}</p>}
                     </fieldset>
 
@@ -60,7 +80,7 @@ const LoginPage = () => {
                     <div className='flex-1 h-px bg-gray-400'></div>
                 </div>
 
-                <button className="btn w-full border border-gray-500 font-bold flex items-center justify-center gap-2">
+                <button onClick={handelGoogleSignin} className="btn w-full border border-gray-500 font-bold flex items-center justify-center gap-2">
                     <FaGoogle />
                     Continue with Google
                 </button>

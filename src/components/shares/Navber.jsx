@@ -1,10 +1,14 @@
-
+'use client'
 import React from 'react';
 import NavLink from './NavLink';
 import { FaGraduationCap } from 'react-icons/fa'; 
+import { authClient } from '@/lib/auth-client';
 
 
-const Navber = () => {
+const Navber = () => { 
+    const { data: session ,isPending } = authClient.useSession()  
+    const user  = session?.user
+    console.log(session)
     return (
         <div className="flex justify-between items-center px-6 py-4">
 
@@ -29,12 +33,24 @@ const Navber = () => {
 
             {/* Authentication Buttons */}
             <div className="flex items-center gap-3">
-                <NavLink href={'/login'}>
-                     <button className="btn border">Login</button>
-                </NavLink>
-              <NavLink href={'/register'}>
-                   <button className="btn border">Register</button>
-              </NavLink>
+                 { isPending? "Loading..." : user ? (
+                    <>
+                        <p className="text-lg">{user.name}</p>
+                       
+                        <NavLink href={'/register'}>
+                            <button className="btn border" onClick={async () => await authClient.signOut()}>Log Out</button>
+                        </NavLink>
+                    </>
+                ) : (
+                    <>
+                        <NavLink href={'/login'}>
+                            <button className="btn border">Login</button>
+                        </NavLink>
+                        <NavLink href={'/register'}>
+                            <button className="btn border">Register</button>
+                        </NavLink>
+                    </>
+                )}
             </div>
 
         </div>

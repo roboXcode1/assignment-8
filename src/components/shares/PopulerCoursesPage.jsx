@@ -1,10 +1,18 @@
+'use client'
+import { motion } from 'motion/react';
 import Image from 'next/image';
 import React from 'react';
 
 const PopulerCoursesPage = ({courses}) => { 
     console.log(courses)
     return (
-        <div>
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            whileHover={{ y: -4 }}
+            transition={{ duration: 0.35 }}
+        >
             <div>
                <Image
                    width={600}
@@ -27,7 +35,7 @@ const PopulerCoursesPage = ({courses}) => {
                 <p>Rating: {courses.rating}</p>
                 <button className='btn text-white bg-blue-400'>View Details</button>
             </div>
-        </div>
+        </motion.div>
     );
 };
 
