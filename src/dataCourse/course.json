@@ -1,0 +1,117 @@
+{
+  "success": true,
+  "message": "Courses fetched successfully",
+  "total": 10,
+  "data": [
+    {
+      "id": 1,
+      "title": "Complete Web Development Bootcamp",
+      "instructor": "John Doe",
+      "duration": "20 hours",
+      "rating": 4.8,
+      "level": "Beginner",
+      "description": "Learn full-stack web development from scratch.",
+      "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800",
+      "category": "Development"
+    },
+    {
+      "id": 2,
+      "title": "Modern React.js Masterclass",
+      "instructor": "Sarah Johnson",
+      "duration": "15 hours",
+      "rating": 4.9,
+      "level": "Intermediate",
+      "description": "Master React components, hooks, state management, and modern frontend development.",
+      "image": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800",
+      "category": "Development"
+    },
+    {
+      "id": 3,
+      "title": "UI/UX Design Fundamentals",
+      "instructor": "Emily Wilson",
+      "duration": "12 hours",
+      "rating": 4.7,
+      "level": "Beginner",
+      "description": "Learn user interface design, user experience principles, and prototyping with Figma.",
+      "image": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800",
+      "category": "Design"
+    },
+    {
+      "id": 4,
+      "title": "Python Programming for Beginners",
+      "instructor": "Michael Brown",
+      "duration": "18 hours",
+      "rating": 4.8,
+      "level": "Beginner",
+      "description": "Start programming with Python and explore variables, loops, functions, and OOP.",
+      "image": "https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=800",
+      "category": "Programming"
+    },
+    {
+      "id": 5,
+      "title": "Digital Marketing Masterclass",
+      "instructor": "David Miller",
+      "duration": "10 hours",
+      "rating": 4.6,
+      "level": "Intermediate",
+      "description": "Understand SEO, social media marketing, content strategy, and online advertising.",
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
+      "category": "Marketing"
+    },
+    {
+      "id": 6,
+      "title": "Advanced JavaScript Concepts",
+      "instructor": "Robert Wilson",
+      "duration": "16 hours",
+      "rating": 4.9,
+      "level": "Advanced",
+      "description": "Explore closures, promises, async programming, ES6 features, and advanced JavaScript techniques.",
+      "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800",
+      "category": "Programming"
+    },
+    {
+      "id": 7,
+      "title": "Graphic Design with Adobe Illustrator",
+      "instructor": "Sophia Martinez",
+      "duration": "14 hours",
+      "rating": 4.7,
+      "level": "Beginner",
+      "description": "Create professional logos, illustrations, icons, and creative graphics.",
+      "image": "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800",
+      "category": "Design"
+    },
+    {
+      "id": 8,
+      "title": "Data Science and Machine Learning",
+      "instructor": "Daniel Smith",
+      "duration": "25 hours",
+      "rating": 4.9,
+      "level": "Advanced",
+      "description": "Learn data analysis, machine learning algorithms, Python libraries, and predictive modeling.",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+      "category": "Data Science"
+    },
+    {
+      "id": 9,
+      "title": "Next.js Full Stack Development",
+      "instructor": "Alex Turner",
+      "duration": "22 hours",
+      "rating": 4.8,
+      "level": "Intermediate",
+      "description": "Build modern full-stack applications using Next.js, API routes, authentication, and databases.",
+      "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800",
+      "category": "Development"
+    },
+    {
+      "id": 10,
+      "title": "Professional Video Editing",
+      "instructor": "Olivia Anderson",
+      "duration": "13 hours",
+      "rating": 4.7,
+      "level": "Beginner",
+      "description": "Learn video editing, transitions, color grading, audio editing, and storytelling.",
+      "image": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800",
+      "category": "Video Editing"
+    }
+  ]
+}
