@@ -4,11 +4,11 @@
 
 **A modern online learning platform for discovering, enrolling in, and learning in-demand skills.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20SkillSphere-6366f1?style=for-the-badge&logo=vercel)](https://skillsphere-kohl-rho.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20SkillSphere-6366f1?style=for-the-badge&logo=vercel)](https://assignment-8-nine-zeta.vercel.app/)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=nextdotjs)](https://nextjs.org/)
 [![Better Auth](https://img.shields.io/badge/Better%20Auth-Enabled-orange?style=for-the-badge)](https://better-auth.com/)
 
-[Live Application](https://skillsphere-kohl-rho.vercel.app) · [GitHub Repository](https://github.com/roboXcode1/assignment-8)
+[Live Application](https://assignment-8-nine-zeta.vercel.app/) · [GitHub Repository](https://github.com/roboXcode1/assignment-8)
 
 </div>
 
@@ -130,6 +130,6 @@ npm start
 
 The application is deployed on Vercel:
 
-**https://skillsphere-kohl-rho.vercel.app**
+**https://assignment-8-nine-zeta.vercel.app/**
 
-For deployment, add the environment variables above in the Vercel project settings and use `https://your-domain.vercel.app` as `BETTER_AUTH_URL`.
+For deployment, add the environment variables above in the Vercel project settings and use `https://assignment-8-nine-zeta.vercel.app/` as `BETTER_AUTH_URL`.
