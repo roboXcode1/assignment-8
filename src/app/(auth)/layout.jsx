@@ -4,10 +4,12 @@ import React from 'react';
 
 const AuthLayout = ({children}) => {
     return (
-        <div>
+        <div className="min-h-screen flex flex-col overflow-x-hidden">
             <Navber>
             </Navber> 
-            {children}
+            <div className="flex-1">
+              {children}
+            </div>
             
         </div>
     );

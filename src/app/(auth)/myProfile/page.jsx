@@ -10,55 +10,55 @@ const MyProfilePage = () => {
 
     if (isPending) {
         return (
-            <div className='container mx-auto min-h-[80vh] flex bg-gray-200 justify-center items-center px-4'>
-                <p className='text-lg font-semibold'>Loading...</p>
+            <div className='min-h-[82vh] flex bg-gradient-to-br from-slate-50 via-indigo-50/40 to-blue-50/60 justify-center items-center px-4'>
+                <p className='text-base sm:text-lg font-semibold text-slate-600'>Loading...</p>
             </div>
         );
     }
 
     return (
-        <div className='container mx-auto min-h-[80vh] flex bg-gray-200 justify-center items-center px-4'>
+        <div className='min-h-[82vh] flex bg-gradient-to-br from-slate-50 via-indigo-50/40 to-blue-50/60 justify-center items-center px-4 sm:px-6 py-10'>
 
-            <div className='w-full max-w-md p-8 rounded-2xl bg-slate-200 shadow-lg'>
+            <div className='w-full max-w-md p-6 sm:p-8 rounded-2xl bg-white border border-slate-200/80 shadow-xl shadow-slate-200/60'>
 
-                <h2 className='font-bold text-3xl mb-6 text-center'>
+                <h2 className='font-extrabold text-2xl sm:text-3xl tracking-tight text-slate-900 mb-6 text-center'>
                     My Profile
                 </h2>
 
                 {user ? (
-                    <div className='flex flex-col items-center gap-4'>
+                    <div className='flex flex-col items-center gap-5'>
                         {user.image ? (
                             <img
                                 src={user.image}
                                 alt={user.name || 'Profile image'}
-                                className='h-24 w-24 rounded-full object-cover border-2 border-slate-500'
+                                className='h-24 w-24 rounded-full object-cover ring-4 ring-blue-50 border border-slate-200 shadow-sm'
                             />
                         ) : (
-                            <FaUserCircle className='text-slate-600' size={96} />
+                            <FaUserCircle className='text-slate-400' size={96} />
                         )}
 
-                        <div className='w-full space-y-2 rounded-xl bg-white p-4'>
+                        <div className='w-full space-y-3 rounded-xl border border-slate-200/80 bg-slate-50 p-4 sm:p-5'>
                             <div>
-                                <p className='text-xs font-semibold uppercase text-gray-500'>Name</p>
-                                <p className='text-lg font-bold'>{user.name}</p>
+                                <p className='text-xs font-semibold uppercase tracking-wider text-slate-400'>Name</p>
+                                <p className='text-base sm:text-lg font-bold text-slate-900 break-words'>{user.name}</p>
                             </div>
-                            <div>
-                                <p className='text-xs font-semibold uppercase text-gray-500'>Email</p>
-                                <p className='text-base text-gray-700'>{user.email}</p>
+                            <div className='border-t border-slate-200/70 pt-3'>
+                                <p className='text-xs font-semibold uppercase tracking-wider text-slate-400'>Email</p>
+                                <p className='text-sm sm:text-base text-slate-700 break-all'>{user.email}</p>
                             </div>
                         </div>
 
                         <Link href='/myProfile/update' className='w-full'>
-                            <button className='btn w-full bg-slate-600 text-white font-bold mt-2'>
+                            <button className='btn w-full bg-blue-600 hover:bg-blue-700 text-white border-none rounded-xl font-semibold mt-1 shadow-sm'>
                                 Update
                             </button>
                         </Link>
                     </div>
                 ) : (
                     <div className='text-center space-y-4'>
-                        <p className='text-gray-600'>Please login to view your profile.</p>
+                        <p className='text-sm sm:text-base text-slate-600'>Please login to view your profile.</p>
                         <Link href='/login' className='w-full block'>
-                            <button className='btn w-full bg-slate-600 text-white font-bold'>
+                            <button className='btn w-full bg-blue-600 hover:bg-blue-700 text-white border-none rounded-xl font-semibold shadow-sm'>
                                 Login
                             </button>
                         </Link>

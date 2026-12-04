@@ -12,6 +12,7 @@ const PopulerCoursesPage = ({courses}) => {
             viewport={{ once: true, amount: 0.2 }}
             whileHover={{ y: -4 }}
             transition={{ duration: 0.35 }}
+            className="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-lg"
         >
             <div>
                <Image
@@ -19,21 +20,23 @@ const PopulerCoursesPage = ({courses}) => {
                    height={400}
                    src={courses.image}
                    alt={courses.title}
-                   className="h-auto w-full max-w-[600px] object-cover"
+                   className="h-48 sm:h-52 w-full object-cover"
                />
             </div> 
-            <div>
-             <p className='rounded-2xl bg-amber-300 '>{courses.title}</p> 
-             <h2 className='text-2xl font-bold'>{courses.description}</h2> 
-              <div className='flex gap-1'>
-                <p>{courses.instructor}</p> 
-                <p>{courses.duration}</p>
-                <p>{courses.level}</p>
+            <div className="flex flex-1 flex-col justify-between p-5 space-y-4">
+              <div className="space-y-2.5">
+                <p className='inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700'>{courses.title}</p> 
+                <h2 className='text-base sm:text-lg font-bold text-slate-900 leading-snug'>{courses.description}</h2> 
+                <div className='flex flex-wrap gap-x-3 gap-y-1 text-xs sm:text-sm text-slate-500'>
+                  <p className="font-medium text-slate-700">{courses.instructor}</p> 
+                  <p>&bull; {courses.duration}</p>
+                  <p>&bull; {courses.level}</p>
+                </div>
               </div>
-            </div>
-            <div className='flex gap-2 items-center'>
-                <p>Rating: {courses.rating}</p>
-                <button className='btn text-white bg-blue-400'>View Details</button>
+              <div className='flex flex-wrap justify-between gap-2 items-center border-t border-slate-100 pt-3'>
+                  <p className="rounded-lg bg-amber-50 px-2.5 py-1 text-sm font-semibold text-amber-700">Rating: {courses.rating}</p>
+                  <button className='btn btn-sm sm:btn-md bg-blue-600 hover:bg-blue-700 text-white border-none rounded-xl'>View Details</button>
+              </div>
             </div>
         </motion.div>
     );

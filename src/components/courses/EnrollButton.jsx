@@ -20,7 +20,7 @@ export default function EnrollButton({ courseTitle }) {
     <button
       type="button"
       onClick={handleEnroll}
-      className={`btn ${enrolled ? "btn-success text-white" : "btn-primary"}`}
+      className={`btn rounded-xl border-none text-white ${enrolled ? "bg-emerald-600 hover:bg-emerald-700" : "bg-blue-600 hover:bg-blue-700"}`}
     >
       {enrolled ? "Enrolled" : "Enroll Now"}
     </button>

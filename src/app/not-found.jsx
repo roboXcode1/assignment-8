@@ -26,14 +26,14 @@ const NotFound = () => {
         <div className="relative mb-8">
           <div className="absolute inset-0 bg-indigo-200/40 blur-3xl rounded-full scale-75" />
 
-          <div className="relative flex items-center justify-center gap-3">
-            <FaBookOpen className="text-indigo-300 text-5xl -rotate-12" />
+          <div className="relative flex items-center justify-center gap-2 sm:gap-3">
+            <FaBookOpen className="text-indigo-300 text-3xl sm:text-5xl -rotate-12" />
 
-            <h1 className="text-[120px] md:text-[180px] font-black leading-none tracking-tighter bg-gradient-to-r from-indigo-600 to-purple-500 bg-clip-text text-transparent">
+            <h1 className="text-[84px] sm:text-[120px] md:text-[180px] font-black leading-none tracking-tighter bg-gradient-to-r from-indigo-600 to-purple-500 bg-clip-text text-transparent">
               404
             </h1>
 
-            <FaGraduationCap className="text-purple-400 text-5xl rotate-12" />
+            <FaGraduationCap className="text-purple-400 text-3xl sm:text-5xl rotate-12" />
           </div>
         </div>
 
@@ -48,9 +48,9 @@ const NotFound = () => {
           </h2>
 
           <p className="text-gray-500 text-base md:text-lg max-w-lg mx-auto leading-relaxed">
-            Looks like this page doesn't exist or has moved.
-            Don't worry! Your learning journey doesn't stop here.
-            Let's get you back on track.
+            Looks like this page doesn&apos;t exist or has moved.
+            Don&apos;t worry! Your learning journey doesn&apos;t stop here.
+            Let&apos;s get you back on track.
           </p>
         </div>
 
@@ -75,7 +75,7 @@ const NotFound = () => {
 
         {/* Footer */}
         <p className="text-sm text-gray-400 mt-12">
-          Keep learning. Keep growing. That's the SkillSphere way.
+          Keep learning. Keep growing. That&apos;s the SkillSphere way.
         </p>
 
       </div>

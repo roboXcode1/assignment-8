@@ -57,7 +57,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-16 border-t border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 text-slate-300">
-      <div className="container mx-auto px-6 py-14">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="space-y-4">
